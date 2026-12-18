@@ -3,14 +3,18 @@ import { ActivatedRoute } from '@angular/router';
 import { Store } from '@ngrx/store';
 import { Observable, combineLatest, map, switchMap } from 'rxjs';
 import { ROLE_LABELS, TaxDocument } from '../../../core/models/document.model';
-import { Transition, availableTransitions } from '../../../core/models/workflow';
+import { Transition, availableTransitions, canEdit } from '../../../core/models/workflow';
 import { RoleService } from '../../../core/services/role.service';
 import { DocumentsActions } from '../../../store/documents/documents.actions';
-import { selectDocumentById, selectError } from '../../../store/documents/documents.selectors';
+import {
+  selectDocumentById,
+  selectError,
+} from '../../../store/documents/documents.selectors';
 
 interface DetailVm {
   doc: TaxDocument | undefined;
   actions: Transition[];
+  canEdit: boolean;
 }
 
 @Component({
@@ -23,11 +27,25 @@ export class DocumentDetailComponent implements OnInit {
   comment = '';
 
   vm$: Observable<DetailVm> = combineLatest([
-    this.route.paramMap.pipe(switchMap((p) => this.store.select(selectDocumentById(Number(p.get('id')))))),
+    this.route.paramMap.pipe(
+      switchMap((p) =>
+        this.store.select(selectDocumentById(Number(p.get('id')))),
+      ),
+    ),
     this.roles.role$,
-  ]).pipe(map(([doc, role]) => ({ doc, actions: doc ? availableTransitions(doc.status, role) : [] })));
+  ]).pipe(
+    map(([doc, role]) => ({
+      doc,
+      actions: doc ? availableTransitions(doc.status, role) : [],
+      canEdit: !!doc && canEdit(doc.status, role),
+    })),
+  );
 
-  constructor(private route: ActivatedRoute, private store: Store, private roles: RoleService) {}
+  constructor(
+    private route: ActivatedRoute,
+    private store: Store,
+    private roles: RoleService,
+  ) {}
 
   ngOnInit(): void {
     // Si se entra directo por URL, el store está vacío.
@@ -40,7 +58,11 @@ export class DocumentDetailComponent implements OnInit {
       return;
     }
     this.store.dispatch(
-      DocumentsActions.changeStatus({ id: doc.id, to: action.to, comment: this.comment.trim() || undefined }),
+      DocumentsActions.changeStatus({
+        id: doc.id,
+        to: action.to,
+        comment: this.comment.trim() || undefined,
+      }),
     );
     this.comment = '';
   }

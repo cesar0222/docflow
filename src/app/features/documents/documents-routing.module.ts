@@ -9,6 +9,7 @@ const routes: Routes = [
   { path: '', component: DocumentListComponent },
   { path: 'new', component: DocumentFormComponent, canActivate: [AuthorGuard] },
   { path: ':id', component: DocumentDetailComponent },
+  { path: ':id/edit', component: DocumentFormComponent, canActivate: [AuthorGuard] },
 ];
 
 @NgModule({
