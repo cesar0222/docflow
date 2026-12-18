@@ -8,13 +8,45 @@ Mide con `npx ng build` (tamaño del bundle inicial), Lighthouse en modo incógn
 
 | Métrica | v1-legacy (Angular 18) | v2-modern (Angular 22) | Cambio |
 |---|---|---|---|
-| Bundle inicial (transferido) | 96.91 kB | | |
-| Bundle inicial (sin comprimir) | 349.81 kB | | |
-| Chunk lazy de documentos | 58.27 kB | | |
+| Bundle inicial (transferido) | 96.99 kB | | |
+| Bundle inicial (sin comprimir) | 349.94 kB | | |
+| Chunk lazy de documentos | 60.08 kB | | |
 | Lighthouse Performance | | | |
 | Líneas de código en `src/app` | | | |
 | Suscripciones manuales (`subscribe`) | | | |
-| Pruebas / cobertura | 10 pruebas / | | |
+| Pruebas | 32 (7 suites) | | |
+| Cobertura de líneas | 69.36% | | |
+| Cobertura de ramas | 72.09% | | |
+
+Los valores de v1-legacy incluyen la edición de borradores y se midieron el 18/12/2026.
+
+## Línea base de pruebas (v1-legacy)
+
+`npm run test:coverage`: 7 suites, 32 pruebas, todas pasando.
+
+| Suite | Pruebas | Qué cubre |
+|---|---|---|
+| `workflow.spec.ts` | 6 | Transiciones permitidas y prohibidas por rol; quién puede editar |
+| `documents.reducer.spec.ts` | 6 | Carga, cambio de estado, edición, errores y filtros |
+| `documents.effects.spec.ts` | 8 | Carga, alta, cambios de estado y edición, incluidos los casos sin permiso |
+| `document-form.component.spec.ts` | 7 | Validaciones, alta, edición y bloqueo por estado y por rol |
+| `author.guard.spec.ts` | 2 | Acceso del autor y redirección de otros roles |
+| `api-error.interceptor.spec.ts` | 2 | Mensajes de error sin conexión y por código HTTP |
+| `status-badge.component.spec.ts` | 1 | Etiqueta y estilo del estado |
+
+| Cobertura | Statements | Branches | Functions | Lines |
+|---|---|---|---|---|
+| Total | 69.60% | 72.09% | 71.95% | 69.36% |
+
+**Cubierto al 100%:** reglas del flujo (`workflow.ts`), guard, interceptor y `status-badge`. Store: 94% de statements; formulario: 98%.
+
+**Sin cubrir (pendiente):**
+
+- `document-list.component.ts` y `document-detail.component.ts` (0%): no tienen pruebas de componente.
+- `app.component.ts` (0%): selector de rol del encabezado.
+- `documents-api.service.ts` (50%): falta probar las llamadas HTTP con `HttpTestingController`.
+
+Durante la migración, las pruebas de effects y del formulario se reescriben al pasar a Signals y Signal Forms. Que sigan pasando es el criterio para dar por terminado cada paso.
 
 ## Pasos
 
