@@ -1,14 +1,25 @@
 <div class="page-header">
-  <h1>Nuevo documento</h1>
-  <a routerLink="/documents" class="btn">Cancelar</a>
+  <h1>{{ editId ? "Editar documento" : "Nuevo documento" }}</h1>
+  <a [routerLink]="editId ? ['/documents', editId] : ['/documents']" class="btn"
+    >Cancelar</a
+  >
 </div>
+
+<p *ngIf="readOnly" class="error">
+  Este documento ya no está en borrador o tu rol no puede editarlo.
+</p>
 
 <form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
   <label>
     Título
+    <p *ngIf="error$ | async as error" class="error">{{ error }}</p>
     <input formControlName="title" />
-    <small *ngIf="hasError('title', 'required')" class="error">El título es obligatorio.</small>
-    <small *ngIf="hasError('title', 'minlength')" class="error">Usa al menos 5 caracteres.</small>
+    <small *ngIf="hasError('title', 'required')" class="error"
+      >El título es obligatorio.</small
+    >
+    <small *ngIf="hasError('title', 'minlength')" class="error"
+      >Usa al menos 5 caracteres.</small
+    >
   </label>
 
   <div class="grid">
@@ -18,7 +29,9 @@
         <option value="" disabled>Elige uno</option>
         <option *ngFor="let f of formTypes" [value]="f">{{ f }}</option>
       </select>
-      <small *ngIf="hasError('formType', 'required')" class="error">Elige un formulario.</small>
+      <small *ngIf="hasError('formType', 'required')" class="error"
+        >Elige un formulario.</small
+      >
     </label>
 
     <label>
@@ -27,13 +40,18 @@
         <option value="" disabled>Elige una</option>
         <option *ngFor="let j of jurisdictions" [value]="j">{{ j }}</option>
       </select>
-      <small *ngIf="hasError('jurisdiction', 'required')" class="error">Elige una jurisdicción.</small>
+      <small *ngIf="hasError('jurisdiction', 'required')" class="error"
+        >Elige una jurisdicción.</small
+      >
     </label>
 
     <label>
       Año fiscal
       <input type="number" formControlName="fiscalYear" />
-      <small *ngIf="hasError('fiscalYear', 'min') || hasError('fiscalYear', 'max')" class="error">
+      <small
+        *ngIf="hasError('fiscalYear', 'min') || hasError('fiscalYear', 'max')"
+        class="error"
+      >
         Debe estar entre 2015 y {{ currentYear }}.
       </small>
     </label>
@@ -41,11 +59,15 @@
     <label>
       Monto (USD)
       <input type="number" formControlName="amount" />
-      <small *ngIf="hasError('amount', 'min')" class="error">El monto debe ser mayor que 0.</small>
+      <small *ngIf="hasError('amount', 'min')" class="error"
+        >El monto debe ser mayor que 0.</small
+      >
     </label>
   </div>
 
   <p *ngIf="error$ | async as error" class="error">{{ error }}</p>
 
-  <button type="submit" class="btn btn--primary">Guardar borrador</button>
+  <button type="submit" class="btn btn--primary" [disabled]="readOnly">
+    {{ editId ? "Guardar cambios" : "Guardar borrador" }}
+  </button>
 </form>
