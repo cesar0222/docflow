@@ -1,0 +1,51 @@
+<div class="page-header">
+  <h1>Nuevo documento</h1>
+  <a routerLink="/documents" class="btn">Cancelar</a>
+</div>
+
+<form class="card form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <label>
+    Título
+    <input formControlName="title" />
+    <small *ngIf="hasError('title', 'required')" class="error">El título es obligatorio.</small>
+    <small *ngIf="hasError('title', 'minlength')" class="error">Usa al menos 5 caracteres.</small>
+  </label>
+
+  <div class="grid">
+    <label>
+      Formulario del IRS
+      <select formControlName="formType">
+        <option value="" disabled>Elige uno</option>
+        <option *ngFor="let f of formTypes" [value]="f">{{ f }}</option>
+      </select>
+      <small *ngIf="hasError('formType', 'required')" class="error">Elige un formulario.</small>
+    </label>
+
+    <label>
+      Jurisdicción
+      <select formControlName="jurisdiction">
+        <option value="" disabled>Elige una</option>
+        <option *ngFor="let j of jurisdictions" [value]="j">{{ j }}</option>
+      </select>
+      <small *ngIf="hasError('jurisdiction', 'required')" class="error">Elige una jurisdicción.</small>
+    </label>
+
+    <label>
+      Año fiscal
+      <input type="number" formControlName="fiscalYear" />
+      <small *ngIf="hasError('fiscalYear', 'min') || hasError('fiscalYear', 'max')" class="error">
+        Debe estar entre 2015 y {{ currentYear }}.
+      </small>
+    </label>
+
+    <label>
+      Monto (USD)
+      <input type="number" formControlName="amount" />
+      <small *ngIf="hasError('amount', 'min')" class="error">El monto debe ser mayor que 0.</small>
+    </label>
+  </div>
+
+  <p *ngIf="error$ | async as error" class="error">{{ error }}</p>
+
+  <button type="submit" class="btn btn--primary">Guardar borrador</button>
+</form>

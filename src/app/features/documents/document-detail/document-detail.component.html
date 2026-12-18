@@ -1,0 +1,46 @@
+<ng-container *ngIf="vm$ | async as vm">
+  <ng-container *ngIf="vm.doc as doc; else notFound">
+    <div class="page-header">
+      <h1>{{ doc.title }}</h1>
+      <app-status-badge [status]="doc.status"></app-status-badge>
+    </div>
+
+    <dl class="card details">
+      <div><dt>Formulario</dt><dd>{{ doc.formType }}</dd></div>
+      <div><dt>Jurisdicción</dt><dd>{{ doc.jurisdiction }}</dd></div>
+      <div><dt>Año fiscal</dt><dd>{{ doc.fiscalYear }}</dd></div>
+      <div><dt>Monto (USD)</dt><dd>{{ doc.amount | number: '1.0-0' }}</dd></div>
+      <div><dt>Autor</dt><dd>{{ doc.author }}</dd></div>
+    </dl>
+
+    <section class="card" *ngIf="vm.actions.length > 0">
+      <h2>Acciones</h2>
+      <textarea [(ngModel)]="comment" rows="2" placeholder="Comentario (obligatorio al rechazar)"></textarea>
+      <div class="actions">
+        <button *ngFor="let a of vm.actions" class="btn" [class.btn--primary]="a.to !== 'REJECTED'" (click)="run(doc, a)">
+          {{ a.label }}
+        </button>
+      </div>
+    </section>
+    <p *ngIf="vm.actions.length === 0" class="muted">Tu rol actual no tiene acciones sobre este documento.</p>
+
+    <p *ngIf="error$ | async as error" class="error">{{ error }}</p>
+
+    <section class="card">
+      <h2>Historial</h2>
+      <ol class="history">
+        <li *ngFor="let h of doc.history">
+          <strong>{{ h.at | date: 'dd/MM/yyyy HH:mm' }}</strong> · {{ h.by }} ({{ roleLabels[h.role] }}):
+          <span *ngIf="h.from; else created"><app-status-badge [status]="h.from"></app-status-badge> →</span>
+          <ng-template #created>creó como</ng-template>
+          <app-status-badge [status]="h.to"></app-status-badge>
+          <em *ngIf="h.comment"> “{{ h.comment }}”</em>
+        </li>
+      </ol>
+    </section>
+  </ng-container>
+</ng-container>
+
+<ng-template #notFound>
+  <p class="muted">Documento no encontrado. <a routerLink="/documents">Volver a la lista</a></p>
+</ng-template>

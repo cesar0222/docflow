@@ -1,0 +1,47 @@
+<div class="page-header">
+  <h1>Documentos</h1>
+  <a *ngIf="(role$ | async) === 'AUTHOR'" routerLink="/documents/new" class="btn btn--primary">Nuevo documento</a>
+</div>
+
+<form class="filters" [formGroup]="filtersForm">
+  <input type="search" formControlName="search" placeholder="Buscar por título o formulario" />
+  <select formControlName="status">
+    <option value="ALL">Todos los estados</option>
+    <option *ngFor="let s of statuses" [value]="s[0]">{{ s[1] }}</option>
+  </select>
+  <select formControlName="jurisdiction">
+    <option value="ALL">Todas las jurisdicciones</option>
+    <option *ngFor="let j of jurisdictions" [value]="j">{{ j }}</option>
+  </select>
+</form>
+
+<p *ngIf="error$ | async as error" class="error">{{ error }}</p>
+<p *ngIf="loading$ | async" class="muted">Cargando…</p>
+
+<table *ngIf="documents$ | async as documents" class="table">
+  <thead>
+    <tr>
+      <th>Título</th>
+      <th>Formulario</th>
+      <th>Jurisdicción</th>
+      <th>Año fiscal</th>
+      <th class="num">Monto (USD)</th>
+      <th>Estado</th>
+      <th>Actualizado</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let doc of documents" [routerLink]="['/documents', doc.id]" class="row-link">
+      <td>{{ doc.title }}</td>
+      <td>{{ doc.formType }}</td>
+      <td>{{ doc.jurisdiction }}</td>
+      <td>{{ doc.fiscalYear }}</td>
+      <td class="num">{{ doc.amount | number: '1.0-0' }}</td>
+      <td><app-status-badge [status]="doc.status"></app-status-badge></td>
+      <td>{{ doc.updatedAt | date: 'dd/MM/yyyy' }}</td>
+    </tr>
+    <tr *ngIf="documents.length === 0">
+      <td colspan="7" class="muted">No hay documentos con esos filtros.</td>
+    </tr>
+  </tbody>
+</table>

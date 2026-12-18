@@ -1,0 +1,13 @@
+<header class="topbar">
+  <a routerLink="/documents" class="brand">DocFlow</a>
+  <label class="role">
+    Rol
+    <select [value]="role$ | async" (change)="changeRole($event)">
+      <option *ngFor="let r of roles" [value]="r[0]">{{ r[1] }}</option>
+    </select>
+  </label>
+</header>
+
+<main class="container">
+  <router-outlet></router-outlet>
+</main>

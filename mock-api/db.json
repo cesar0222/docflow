@@ -1,0 +1,30 @@
+{
+  "documents": [
+    { "id": 1, "title": "Declaración anual de sociedad", "formType": "1120", "jurisdiction": "NY", "fiscalYear": 2025, "amount": 182500, "status": "IN_REVIEW", "author": "Ana Torres", "updatedAt": "2026-11-28T15:20:00Z",
+      "history": [
+        { "from": null, "to": "DRAFT", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-11-20T10:00:00Z" },
+        { "from": "DRAFT", "to": "IN_REVIEW", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-11-28T15:20:00Z" }
+      ] },
+    { "id": 2, "title": "Retención a no residentes", "formType": "1042", "jurisdiction": "CA", "fiscalYear": 2025, "amount": 46300, "status": "DRAFT", "author": "Luis Pérez", "updatedAt": "2026-12-02T09:10:00Z",
+      "history": [ { "from": null, "to": "DRAFT", "by": "Luis Pérez", "role": "AUTHOR", "at": "2026-12-02T09:10:00Z" } ] },
+    { "id": 3, "title": "Declaración de sociedad colectiva", "formType": "1065", "jurisdiction": "TX", "fiscalYear": 2025, "amount": 97800, "status": "APPROVED", "author": "Ana Torres", "updatedAt": "2026-12-05T18:45:00Z",
+      "history": [
+        { "from": null, "to": "DRAFT", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-11-15T10:00:00Z" },
+        { "from": "DRAFT", "to": "IN_REVIEW", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-11-18T11:00:00Z" },
+        { "from": "IN_REVIEW", "to": "APPROVED", "by": "María Gómez", "role": "APPROVER", "at": "2026-12-05T18:45:00Z" }
+      ] },
+    { "id": 4, "title": "Pagos a contratistas", "formType": "1099-NEC", "jurisdiction": "FL", "fiscalYear": 2025, "amount": 12800, "status": "SIGNED", "author": "Luis Pérez", "updatedAt": "2026-12-10T12:00:00Z",
+      "history": [
+        { "from": null, "to": "DRAFT", "by": "Luis Pérez", "role": "AUTHOR", "at": "2026-11-01T10:00:00Z" },
+        { "from": "DRAFT", "to": "IN_REVIEW", "by": "Luis Pérez", "role": "AUTHOR", "at": "2026-11-03T10:00:00Z" },
+        { "from": "IN_REVIEW", "to": "APPROVED", "by": "María Gómez", "role": "APPROVER", "at": "2026-11-20T16:00:00Z" },
+        { "from": "APPROVED", "to": "SIGNED", "by": "María Gómez", "role": "APPROVER", "at": "2026-12-10T12:00:00Z" }
+      ] },
+    { "id": 5, "title": "Declaración estatal de franquicia", "formType": "1120-S", "jurisdiction": "DE", "fiscalYear": 2024, "amount": 30500, "status": "REJECTED", "author": "Ana Torres", "updatedAt": "2026-12-12T08:30:00Z",
+      "history": [
+        { "from": null, "to": "DRAFT", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-12-01T10:00:00Z" },
+        { "from": "DRAFT", "to": "IN_REVIEW", "by": "Ana Torres", "role": "AUTHOR", "at": "2026-12-04T10:00:00Z" },
+        { "from": "IN_REVIEW", "to": "REJECTED", "by": "Carlos Ruiz", "role": "REVIEWER", "at": "2026-12-12T08:30:00Z", "comment": "Falta el anexo de ingresos por estado." }
+      ] }
+  ]
+}
